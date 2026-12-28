@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light;
+
+  /* cores da marca, fixas */
+  --navy: #151d36;
+  --gold: #c0924a;
+  --light-gold: #dcb274;
+  --paper: #f5eee3;
+
+  /* cores que mudam com o tema */
+  --background: var(--paper);
+  --ink: var(--navy);
+  --panel: var(--navy);
+  --accent: #8a6124;
+  --card-light: #fff;
+  --card-sand: #eadfcb;
+  --land: #151d36;
+  --land-hover: #2d3a66;
+  --land-selected: #b07f36;
+  --hairline: color-mix(in srgb, var(--ink) 28%, transparent);
+
+  --font-heading: Londrina, Impact, sans-serif;
+  --font-body: Montserrat, "Segoe UI", sans-serif;
+
+  --side-gutter: max(5vw, 20px);
+  --section-gap: clamp(72px, 9vw, 140px);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: var(--navy);
+  --ink: var(--paper);
+  --panel: #0d1429;
+  --accent: #dcb274;
+  --card-light: var(--paper);
+  --card-sand: #dccdb2;
+  --land: #2d3d6e;
+  --land-hover: #3d5090;
+}

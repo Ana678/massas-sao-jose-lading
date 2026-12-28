@@ -1,0 +1,89 @@
+.map {
+  width: 100%;
+  height: auto;
+  max-height: 920px;
+  overflow: visible;
+}
+
+.frame {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.city {
+  cursor: pointer;
+}
+
+.land {
+  fill: var(--land);
+  stroke: var(--background);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  transition: fill 0.2s;
+}
+
+.city:hover .land {
+  fill: var(--land-hover);
+}
+
+.city.selected .land {
+  fill: var(--land-selected);
+}
+
+.carvings {
+  fill: var(--paper);
+  opacity: 0.85;
+}
+
+/* Igrejas e nomes vêm prontos de map-labels.svg, com estas classes */
+.labels {
+  pointer-events: none;
+}
+
+.labels :global(.house) {
+  fill: var(--paper);
+  stroke: var(--land);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.labels :global(.cross) {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 5;
+}
+
+.labels :global(.cross-shadow) {
+  fill: none;
+  stroke: var(--land);
+  stroke-width: 13;
+  stroke-linecap: square;
+}
+
+.labels :global(.door) {
+  fill: var(--land);
+}
+
+.labels :global(.sea) {
+  fill: var(--ink);
+}
+
+.labels :global(.label),
+.labels :global(.label-outside) {
+  font: 900 46px/1 var(--font-heading);
+  stroke-width: 9;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.labels :global(.label) {
+  fill: var(--paper);
+  stroke: var(--land);
+}
+
+.labels :global(.label-outside) {
+  fill: var(--ink);
+  stroke: var(--background);
+}

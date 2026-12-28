@@ -1,0 +1,56 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 36px;
+  padding: 44px var(--side-gutter);
+  background: var(--panel);
+  color: var(--paper);
+}
+
+.footer img {
+  width: 140px;
+}
+
+.instagram {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  height: 44px;
+  margin-bottom: -12px;
+  font: 900 20px/1 var(--font-heading);
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.instagram:hover {
+  opacity: 1;
+}
+
+.instagram svg {
+  width: 22px;
+  height: 22px;
+}
+
+.contact {
+  margin-left: auto;
+  padding: 10px 0;
+  color: var(--light-gold);
+  font: 900 28px/1 var(--font-heading);
+  text-decoration: none;
+}
+
+.contact:hover {
+  color: var(--paper);
+}
+
+@media (max-width: 700px) {
+  .instagram {
+    margin: 4px 0 0;
+  }
+
+  .contact {
+    margin-left: 0;
+  }
+}

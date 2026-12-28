@@ -1,0 +1,13 @@
+@font-face {
+  font-family: Londrina;
+  src: url("../assets/fonts/londrina.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url("../assets/fonts/montserrat.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}

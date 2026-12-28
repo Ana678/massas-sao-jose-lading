@@ -1,0 +1,76 @@
+.products h2 {
+  padding: var(--section-gap) var(--side-gutter) clamp(32px, 4vw, 60px);
+  font-size: clamp(54px, 8vw, 128px);
+}
+
+.products ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.products li {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(32px, 4vw, 64px) var(--side-gutter) 0;
+  background: var(--card-light);
+  color: var(--navy);
+  overflow: hidden;
+}
+
+.products li:nth-child(2) {
+  background: var(--gold);
+}
+
+.products li:nth-child(3) {
+  background: var(--card-sand);
+}
+
+.products h3 {
+  font-size: clamp(38px, 4.3vw, 72px);
+}
+
+.products li p {
+  margin-top: 8px;
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 600;
+}
+
+/* a foto tem fundo branco: multiplicada, ela pega a cor do cartão */
+.products li img {
+  width: 116%;
+  max-width: none;
+  margin: auto -8% 0;
+  mix-blend-mode: multiply;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.products li:hover img {
+  transform: translateY(-10px) rotate(-1.2deg);
+}
+
+.sweets {
+  display: grid;
+  grid-template-columns: auto minmax(0, 58ch);
+  gap: 14px 5vw;
+  align-items: center;
+  padding: clamp(48px, 6vw, 88px) var(--side-gutter) calc(var(--section-gap) + 10px);
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+
+.sweets strong {
+  color: var(--accent);
+  font: 900 clamp(30px, 3vw, 46px) / 1 var(--font-heading);
+}
+
+@media (max-width: 700px) {
+  .products ul,
+  .sweets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .products li img {
+    transition: none;
+  }
+}
