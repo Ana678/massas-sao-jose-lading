@@ -1,0 +1,42 @@
+.where {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 6vw;
+  padding: var(--section-gap) var(--side-gutter) 0;
+}
+
+.map {
+  grid-row: 1/3;
+}
+
+.map svg {
+  display: block;
+}
+
+.heading {
+  grid-column: 2;
+}
+
+.heading p {
+  max-width: 40ch;
+  margin-top: 18px;
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+
+@media (max-width: 860px) {
+  .where {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .map {
+    grid-row: auto;
+    margin-top: 28px;
+  }
+
+  .heading {
+    grid-row: 1;
+    grid-column: auto;
+  }
+}

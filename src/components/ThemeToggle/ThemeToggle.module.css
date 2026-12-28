@@ -1,0 +1,25 @@
+.toggle {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.toggle svg {
+  display: block;
+  fill: var(--gold);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.toggle:hover svg {
+  transform: rotate(36deg);
+}
+
+.moon {
+  fill: #e9c27f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle svg {
+    transition: none;
+  }
+}

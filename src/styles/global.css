@@ -1,0 +1,125 @@
+@import "./fonts.css";
+@import "./variables.css";
+@import "./reveal.css";
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  scrollbar-color: var(--gold) var(--background);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font: 500 17px/1.65 var(--font-body);
+  overflow-x: clip;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(50px, 7.4vw, 116px);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  z-index: 9;
+  padding: 12px 20px;
+  background: #fff;
+  color: var(--navy);
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
+/* Borda entalhada que invade a seção de cima */
+.torn {
+  position: relative;
+}
+
+.torn::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 26px;
+  background: inherit;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20800%2040%22%20width=%22800%22%20height=%2240%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0%2040L0%2022L20%2010.2L40%2025.9L60%2020.5L80%2032.8L100%2019.5L120%2031.6L140%2027.6L160%2025.5L180%2022.1L200%208.3L220%2024.6L240%2029L260%2023.6L280%2030.5L300%2032.5L320%2030.1L340%2025.6L360%207.6L380%2027L400%2024.1L420%207.6L440%2011.9L460%2030.5L480%2032.3L500%2010.8L520%2014.1L540%2033.5L560%2010.4L580%2031.1L600%209.4L620%2033.6L640%2014.3L660%2033.6L680%2011.5L700%2013.7L720%2018.6L740%2019.1L760%2025.1L780%2017.8L800%2022L800%2040Z%22/%3E%3C/svg%3E")
+    0 0 / 800px 100% repeat-x;
+}
+
+@media (max-width: 860px) {
+  html {
+    scroll-padding-top: 16px;
+  }
+
+  body {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

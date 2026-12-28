@@ -1,0 +1,52 @@
+.family {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  gap: 6vw;
+  align-items: center;
+  padding: var(--section-gap) var(--side-gutter);
+  background: var(--panel);
+  color: var(--paper);
+}
+
+.family p {
+  margin-top: 24px;
+}
+
+.family .verse {
+  margin-top: 40px;
+  color: var(--light-gold);
+}
+
+.frame {
+  --corner: clamp(24px, 3.6vw, 56px);
+
+  padding: 9px;
+  background: var(--gold);
+}
+
+.frame,
+.frame img {
+  --cut: #0000 var(--corner), #000 calc(var(--corner) + 1px);
+
+  mask:
+    radial-gradient(circle at 0 0, var(--cut)) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, var(--cut)) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, var(--cut)) 0 100% / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, var(--cut)) 100% 100% / 51% 51% no-repeat;
+}
+
+.frame img {
+  width: 100%;
+}
+
+.family figcaption {
+  margin-top: 16px;
+  font: 900 24px/1.2 var(--font-heading);
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .family {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

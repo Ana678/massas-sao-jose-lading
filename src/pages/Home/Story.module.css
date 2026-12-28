@@ -1,0 +1,59 @@
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--gold);
+  color: var(--navy);
+  overflow: hidden;
+}
+
+.year {
+  margin-bottom: -7vw;
+  padding-top: clamp(56px, 6vw, 96px);
+  font: 900 clamp(150px, 23vw, 370px) / 0.8 var(--font-heading);
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.cover img {
+  width: 100%;
+}
+
+.text {
+  align-self: center;
+  max-width: 760px;
+  padding: var(--section-gap) var(--side-gutter) var(--section-gap) 6vw;
+}
+
+.text h2 {
+  font-size: clamp(50px, 6vw, 96px);
+}
+
+.text p {
+  margin-top: 24px;
+}
+
+.text .verse {
+  margin-top: 40px;
+}
+
+@media (max-width: 860px) {
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .year {
+    margin-bottom: -12vw;
+    font-size: 44vw;
+  }
+
+  .text {
+    padding-left: var(--side-gutter);
+  }
+}

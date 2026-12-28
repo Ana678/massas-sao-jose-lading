@@ -1,0 +1,66 @@
+.coffee {
+  position: relative;
+  height: clamp(300px, 34vw, 64svh);
+  overflow: hidden;
+}
+
+.coffee video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.caption {
+  position: absolute;
+  left: var(--side-gutter);
+  bottom: 32px;
+  width: min(430px, 90vw);
+  padding: 22px 28px 24px;
+  background: var(--paper);
+  color: var(--navy);
+  clip-path: polygon(
+    0 3%,
+    38% 0,
+    71% 2.5%,
+    100% 0,
+    99% 52%,
+    100% 98%,
+    58% 100%,
+    24% 97.5%,
+    1% 100%,
+    0.8% 46%
+  );
+}
+
+.caption h3 {
+  font-size: clamp(38px, 4vw, 62px);
+}
+
+.caption p {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .coffee {
+    height: 62vw;
+  }
+
+  .caption {
+    right: 22vw;
+    bottom: 16px;
+    width: auto;
+    padding: 14px 20px 16px;
+  }
+
+  .caption h3 {
+    font-size: 32px;
+  }
+
+  .caption p {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+}

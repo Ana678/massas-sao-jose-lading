@@ -1,0 +1,120 @@
+/* --unit é a unidade do desenho da estrada (7200 x 520); --lap é o tempo de uma volta */
+.road {
+  --unit: calc(clamp(330px, 56svh, 560px) / 520);
+  --lap: 80s;
+  --drawing: url("../../assets/illustrations/road.svg");
+
+  position: relative;
+  height: calc(var(--unit) * 520);
+}
+
+:global([data-theme="dark"]) .road {
+  --drawing: url("../../assets/illustrations/road-dark.svg");
+}
+
+.landscape {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--unit) * 14400);
+  background: var(--drawing) 0 0 / calc(var(--unit) * 7200) 100% repeat-x;
+  animation: pass var(--lap) linear infinite;
+}
+
+.landscape span {
+  position: absolute;
+  left: calc(var(--unit) * (400 + 800 * var(--position)));
+  bottom: calc(var(--unit) * 368);
+  transform: translateX(-50%);
+  font: 900 clamp(30px, calc(var(--unit) * 56), 60px) / 1 var(--font-heading);
+  white-space: nowrap;
+}
+
+.landscape small {
+  color: var(--accent);
+  font-size: 0.5em;
+  vertical-align: super;
+}
+
+.car {
+  position: absolute;
+  left: max(5vw, calc(34vw - var(--unit) * 210));
+  bottom: calc(var(--unit) * 34);
+  width: calc(var(--unit) * 420);
+  aspect-ratio: 840/430;
+}
+
+.body {
+  width: 100%;
+  animation: sway 0.9s ease-in-out infinite alternate;
+}
+
+/* roda de 70 no desenho: anda 220 por giro, em 7200 de estrada por volta */
+.wheel {
+  position: absolute;
+  left: 13.93%;
+  top: 66.5%;
+  width: 16.667%;
+  animation: spin calc(var(--lap) * 0.0306) linear infinite;
+}
+
+.front {
+  left: 76.67%;
+}
+
+.headlight {
+  display: none;
+  position: absolute;
+  left: 95%;
+  top: 46%;
+  width: 95%;
+  height: 62%;
+  background: linear-gradient(90deg, #ffd98acc, #ffd98a00);
+  clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 26%);
+}
+
+:global([data-theme="dark"]) .headlight {
+  display: block;
+}
+
+.paused .landscape,
+.paused .body,
+.paused .wheel {
+  animation-play-state: paused;
+}
+
+@media (max-width: 860px) {
+  .road {
+    --unit: calc(clamp(300px, 46svh, 420px) / 520);
+    --lap: 90s;
+  }
+
+  .car {
+    left: 6vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landscape,
+  .body,
+  .wheel {
+    animation: none;
+  }
+}
+
+@keyframes pass {
+  to {
+    transform: translate3d(calc(var(--unit) * -7200), 0, 0);
+  }
+}
+
+@keyframes sway {
+  to {
+    transform: translateY(-1.1%) rotate(-0.35deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
