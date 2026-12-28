@@ -78,3 +78,27 @@ it("troca o tema e lembra na próxima visita", async () => {
   await user.click(screen.getByRole("button", { name: "Usar tema claro" }));
   expect(localStorage.getItem("theme")).toBe("light");
 });
+
+it("abre o menu do celular e fecha ao escolher uma seção, com Esc ou tocando fora", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  const button = screen.getByRole("button", { name: "Abrir menu" });
+  const menu = within(screen.getByRole("navigation", { name: "Principal" }));
+
+  await user.click(button);
+  expect(button).toHaveAttribute("aria-expanded", "true");
+  await user.click(menu.getByRole("link", { name: "Revenda" }));
+  expect(button).toHaveAttribute("aria-expanded", "false");
+
+  await user.click(button);
+  await user.tab({ shift: true });
+  await user.tab({ shift: true });
+  expect(menu.getByRole("link", { name: "Contato" })).toHaveFocus();
+  await user.keyboard("{Escape}");
+  expect(button).toHaveAttribute("aria-expanded", "false");
+  expect(button).toHaveFocus();
+
+  await user.click(button);
+  await user.click(screen.getByRole("main"));
+  expect(button).toHaveAttribute("aria-expanded", "false");
+});

@@ -23,6 +23,15 @@
   clip-path: polygon(0 6%, 40% 0, 100% 5%, 99% 96%, 52% 100%, 1% 95%);
 }
 
+.links {
+  display: flex;
+  gap: inherit;
+}
+
+.menuButton {
+  display: none;
+}
+
 .header nav a {
   padding: 14px 0;
   text-decoration: none;
@@ -66,6 +75,7 @@
 
 @media (max-width: 700px) {
   .header {
+    align-items: center;
     padding-top: 16px;
   }
 
@@ -74,19 +84,76 @@
   }
 
   .header nav {
-    gap: 13px;
-    margin-right: -10px;
-    padding: 0 4px 2px 10px;
-    font-size: 17px;
+    gap: 8px;
+    margin-right: -6px;
+    padding: 0;
+    background: none;
+    clip-path: none;
   }
 
-  .header nav .hideOnPhone {
+  .menuButton {
+    display: block;
+    width: 44px;
+    height: 44px;
+  }
+
+  .menuButton svg {
+    display: block;
+    padding: 5px;
+    fill: var(--ink);
+  }
+
+  .links {
+    position: absolute;
+    top: calc(100% - 12px);
+    left: 8px;
+    right: 8px;
     display: none;
+    padding: 12px 28px 16px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 32px;
+    clip-path: polygon(
+      0 1.5%,
+      38% 0,
+      71% 1.2%,
+      100% 0,
+      99.3% 52%,
+      100% 99%,
+      58% 100%,
+      24% 98.8%,
+      0.6% 100%,
+      0.5% 46%
+    );
+  }
+
+  .links.open {
+    display: block;
+    animation: unfold 0.22s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .links a {
+    display: block;
+    padding: 13px 0;
+  }
+
+  .links a + a {
+    border-top: 1px solid #151d3666;
+  }
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .header[data-pinned][data-animated] {
     transition: none;
+  }
+  .links.open {
+    animation: none;
   }
 }

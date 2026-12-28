@@ -2,7 +2,6 @@
   position: relative;
   height: 100svh;
   min-height: 640px;
-  max-height: 1100px;
   overflow: hidden;
 }
 
@@ -73,8 +72,11 @@
 
 @media (max-width: 860px) {
   .hero {
-    min-height: 680px;
-    max-height: none;
+    /* No Safari do iPhone a barra encolhe e flutua sobre a página: o chão desce além da tela para não sobrar vão. */
+    --screen: max(100svh, 680px);
+    --ground: calc(100lvh - 100svh + 60px);
+
+    height: calc(var(--screen) + var(--ground));
   }
 
   .text {
@@ -97,11 +99,11 @@
 
     top: auto;
     right: -10vw;
-    bottom: 6%;
+    bottom: calc(var(--screen) * 0.06 + var(--ground));
   }
 
   .hills {
-    height: 26%;
+    height: calc(var(--screen) * 0.26 + var(--ground));
     background-position: 52% 0;
   }
 }
