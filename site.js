@@ -1,6 +1,6 @@
 // Contatos da empresa. Se mudar aqui, mude também na lista de contatos do index.html.
 const CONTATO = {
-  whatsapp: '5581996559094',   // só números, com 55 e DDD
+  whatsapp: '5584996559094',   // só números, com 55 e DDD
   instagram: 'massassaojose',  // só o usuário, sem @
 };
 
@@ -8,6 +8,7 @@ const zap = (texto) => CONTATO.whatsapp && `https://wa.me/${CONTATO.whatsapp}?te
 const links = {
   whatsapp: zap('Olá! Vim pelo site da Massas São José.'),
   revenda: zap('Olá! Vim pelo site e quero ser revendedor da Massas São José.'),
+  onde: zap('Olá! Vim pelo site. Onde encontro a bolacha mais perto de mim?'),
   instagram: CONTATO.instagram && `https://www.instagram.com/${CONTATO.instagram}/`,
 };
 const legenda = {
@@ -72,6 +73,36 @@ const observador = new IntersectionObserver((itens) => {
 }, { threshold: 0.1 });
 moveis.forEach((el) => observador.observe(el));
 
+// Mapa: tocar na cidade, no desenho ou na lista, mostra a placa dela.
+const onde = document.querySelector('.onde');
+const placa = onde.querySelector('.placa');
+const escolher = (id) => {
+  const botao = onde.querySelector(`button[data-cidade="${id}"]`);
+  const cidade = botao.querySelector('span').firstChild.textContent.trim();
+  onde.querySelectorAll('.m-cidade').forEach((g) => g.classList.toggle('escolhida', g.dataset.cidade === id));
+  onde.querySelectorAll('button[data-cidade]').forEach((b) => b.setAttribute('aria-pressed', b === botao));
+  placa.querySelector('h3').innerHTML = `${cidade} <small>${botao.querySelector('small').textContent}</small>`;
+  placa.querySelector('p').textContent = id === 'ipueira' ? 'É daqui que sai a bolacha, desde 1997.'
+    : 'Aqui tem Massas São José. Quer saber onde fica mais perto?';
+  placa.querySelector('a').href = zap(`Olá! Vim pelo site. Onde encontro a bolacha em ${cidade}?`);
+};
+onde.addEventListener('click', (e) => {
+  const alvo = e.target.closest('[data-cidade]');
+  if (!alvo) return;
+  escolher(alvo.dataset.cidade);
+  // no celular a placa pode estar acima da tela quando se escolhe pela lista
+  if (telaPequena.matches && alvo.closest('.cidades')) placa.scrollIntoView({ block: 'nearest' });
+});
+const abreCidades = onde.querySelector('.abre-cidades');
+const abrirCidades = (aberta) => {
+  abreCidades.setAttribute('aria-expanded', aberta);
+  abreCidades.textContent = aberta ? 'Esconder as cidades' : 'Ver todas as cidades';
+};
+abreCidades.hidden = false;
+abrirCidades(false);
+abreCidades.addEventListener('click', () => abrirCidades(abreCidades.getAttribute('aria-expanded') !== 'true'));
+escolher('ipueira');
+
 // Tema claro e escuro, com a escolha guardada no navegador.
 const raiz = document.documentElement;
 const botaoTema = document.getElementById('tema');
@@ -104,7 +135,7 @@ if (!semMovimento) {
       target.addEventListener('transitionend', () => target.classList.remove('chega', 'chegou'), { once: true });
     });
   }, { rootMargin: '0px 0px -8% 0px' });
-  for (const el of document.querySelectorAll('.historia-texto > *, .feitio-topo, .passos, .cafe > div, .bolachas > h2, .bolachas li > *, .doces, .familia figure, .familia > div > *, .revenda-topo > *, .fecho h2, .fecho p, .contatos')) {
+  for (const el of document.querySelectorAll('.historia-texto > *, .feitio-topo, .passos, .cafe > div, .bolachas > h2, .bolachas li > *, .doces, .familia figure, .familia > div > *, .onde-topo > *, .mapa, .onde-lado > *, .revenda-topo > *, .fecho h2, .fecho p, .contatos')) {
     if (el.getBoundingClientRect().top < innerHeight) continue;
     el.classList.add('chega');
     chegada.observe(el);

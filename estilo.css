@@ -8,7 +8,7 @@
   --marinho:#151d36; --dourado:#c0924a; --papel:#f5eee3;
   /* cores que mudam com o tema */
   --fundo:var(--papel); --tinta:var(--marinho); --painel:var(--marinho); --destaque:#8a6124;
-  --ficha1:#fff; --ficha2:#eadfcb;
+  --terra:#151d36; --terra2:#2d3a66; --escolhida:#b07f36; --ficha1:#fff; --ficha2:#eadfcb;
   --raios:url(media/x-raios.svg); --serido:url(media/x-serido.svg); --caminho:url(media/x-estrada.svg);
   --titulo:Londrina,Impact,sans-serif;
   --lado:max(5vw,20px);
@@ -17,7 +17,7 @@
 :root[data-tema=escuro]{
   color-scheme:dark;
   --fundo:var(--marinho); --tinta:var(--papel); --painel:#0d1429; --destaque:#dcb274;
-  --ficha1:var(--papel); --ficha2:#dccdb2;
+  --terra:#2d3d6e; --terra2:#3d5090; --escolhida:#b07f36; --ficha1:var(--papel); --ficha2:#dccdb2;
   --raios:url(media/x-raios-noite.svg); --serido:url(media/x-serido-noite.svg); --caminho:url(media/x-estrada-noite.svg);
 }
 *{box-sizing:border-box;min-width:0}
@@ -123,11 +123,44 @@ h1{font-size:clamp(52px,min(6.2vw,10.8vh),116px);line-height:.88}
 .moldura img{width:100%}
 .familia figcaption{font:900 24px/1.2 var(--titulo);text-align:center;margin-top:16px}
 
+/* Onde tem: o mapa é gravado no index.html por ferramentas/mapa.py */
+.onde{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);grid-template-rows:auto 1fr;column-gap:6vw;padding:var(--respiro) var(--lado) 0}
+.mapa{grid-row:1/3;width:100%;height:auto;max-height:920px;overflow:visible}
+.onde-topo{grid-column:2}
+.onde-topo .lide{margin-top:20px}
+.m-terra{fill:var(--terra);stroke:var(--fundo);stroke-width:6;stroke-linejoin:round;transition:fill .2s}
+.m-talho,.m-casa{fill:var(--papel)}
+.m-talho{opacity:.85}
+.m-casa{stroke:var(--terra);stroke-width:4;stroke-linejoin:round}
+.m-cruz{stroke:var(--papel);stroke-width:5;fill:none}
+.m-cruz.sombra{stroke:var(--terra);stroke-width:13;stroke-linecap:square}
+.m-porta{fill:var(--terra)}
+.m-mar{fill:var(--tinta)}
+.m-moldura{fill:none;stroke:var(--tinta);stroke-width:5;stroke-linejoin:round}
+.m-nome{font:900 46px/1 var(--titulo);fill:var(--papel);stroke:var(--terra);stroke-width:9;stroke-linejoin:round;paint-order:stroke}
+.m-nome.fora{fill:var(--tinta);stroke:var(--fundo)}
+.m-cima{pointer-events:none}
+.m-cidade{cursor:pointer}
+.m-cidade:hover .m-terra{fill:var(--terra2)}
+.m-cidade.escolhida .m-terra{fill:var(--escolhida)}
+.placa{margin-top:clamp(24px,2.6vw,40px);background:var(--dourado);color:var(--marinho);padding:24px 30px 30px;clip-path:polygon(0 2%,38% 0,71% 1.8%,100% 0,99.3% 52%,100% 98.5%,58% 100%,24% 98.2%,.6% 100%,.5% 46%)}
+.placa h3{font-size:clamp(38px,3.6vw,58px)}
+.placa h3 small{font-size:.45em;vertical-align:super}
+.placa p{margin:8px 0 18px;font-weight:600}
+.placa .botao{background:var(--marinho);color:var(--papel)}
+.abre-cidades{display:none}
+.cidades{margin-top:18px;columns:2;column-gap:28px}
+.cidades li{break-inside:avoid;border-bottom:3px solid var(--tinta)}
+.cidades button{display:flex;align-items:baseline;gap:6px;width:100%;min-height:48px;padding:11px 0;border:0;background:none;color:inherit;text-align:left;font:900 clamp(20px,1.6vw,25px)/1.05 var(--titulo);cursor:pointer}
+.cidades small{font-size:.65em;color:var(--destaque)}
+.cidades button:hover,.cidades [aria-pressed=true]{color:var(--destaque)}
+
 /* Revenda: o carro fica no lugar e a paisagem passa. --u é a unidade do desenho (7200 x 520) */
 .revenda{--u:calc(clamp(330px,56svh,560px)/520);--volta:80s;overflow:hidden;padding-top:var(--respiro)}
 .revenda-topo{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 6vw;align-items:end;padding:0 var(--lado) clamp(28px,4vw,56px)}
 .revenda h2{font-size:clamp(46px,min(6vw,10vh),96px)}
-.revenda-topo p+p{margin-top:18px}
+.revenda-topo p+p{margin-top:14px;max-width:44ch}
+.revenda-topo p.acoes{margin-top:26px}
 .lide{font:900 clamp(25px,2.3vw,36px)/1.12 var(--titulo)}
 .acoes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .pista{position:relative;height:calc(var(--u)*520)}
@@ -173,9 +206,9 @@ footer img{width:140px}
 .redes{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
 .redes a{display:inline-flex;align-items:center;gap:12px;padding:10px 0;font:900 28px/1 var(--titulo);color:#dcb274;text-decoration:none}
 .redes a:hover{color:var(--papel)}
-.redes .insta{justify-content:center;width:44px;height:44px;padding:0;color:var(--papel);opacity:.65}
-.redes .insta:hover{opacity:1}
-.redes svg{width:22px;height:22px}
+.insta{display:flex;align-items:center;width:44px;height:44px;margin-bottom:-12px;color:var(--papel);opacity:.65}
+.insta:hover{opacity:1}
+.insta svg{width:22px;height:22px}
 
 @media(max-width:860px){
   html{scroll-padding-top:16px}
@@ -199,11 +232,23 @@ footer img{width:140px}
   .revenda{--u:calc(clamp(300px,46svh,420px)/520);--volta:90s}
   .revenda-topo{grid-template-columns:minmax(0,1fr)}
   .carro{left:6vw}
+  .onde{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .mapa{grid-row:auto;margin-top:28px}
+  .onde-topo{grid-column:auto;grid-row:1}
+  /* no celular a lista abre e fecha, com uma cidade por linha */
+  .abre-cidades{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;margin-top:18px;padding:12px 0;border:solid var(--tinta);border-width:3px 0;background:none;color:inherit;font:900 24px/1 var(--titulo);text-align:left;cursor:pointer}
+  .abre-cidades::after{content:"";width:12px;height:12px;margin:-6px 6px 0 0;border:solid var(--destaque);border-width:0 4px 4px 0;transform:rotate(45deg)}
+  .abre-cidades[aria-expanded=true]::after{margin-top:6px;transform:rotate(225deg)}
+  .abre-cidades[aria-expanded=false]+.cidades{display:none}
+  .cidades{columns:1;margin-top:0}
+  .cidades button{font-size:22px;align-items:center;min-height:52px}
 }
 @media(max-width:700px){
   .bolachas ul{grid-template-columns:minmax(0,1fr)}
-  .topo{padding-top:16px}.marca img{width:62px}.topo nav{gap:13px;font-size:17px;padding:0 4px 2px 10px;margin-right:-10px}.topo nav a[href="#processo"],.topo nav a[href="#historia"]{display:none}
+  .topo{padding-top:16px}.marca img{width:62px}.topo nav{gap:13px;font-size:17px;padding:0 4px 2px 10px;margin-right:-10px}.topo nav a[href="#processo"],.topo nav a[href="#historia"],.topo nav a[href="#revenda"]{display:none}
   .redes{margin-left:0}
+  footer{position:relative}
+  .insta{position:absolute;top:78px;right:var(--lado);justify-content:flex-end;margin:0}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
