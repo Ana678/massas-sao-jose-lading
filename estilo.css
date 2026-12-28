@@ -170,10 +170,12 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px;background:v
 footer img{width:140px}
 .redes{margin-left:auto}
 
-.redes{display:flex;flex-wrap:wrap;align-items:center;gap:4px 40px}
-.redes svg{width:32px;height:32px}
+.redes{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
 .redes a{display:inline-flex;align-items:center;gap:12px;padding:10px 0;font:900 28px/1 var(--titulo);color:#dcb274;text-decoration:none}
 .redes a:hover{color:var(--papel)}
+.redes .insta{justify-content:center;width:44px;height:44px;padding:0;color:var(--papel);opacity:.65}
+.redes .insta:hover{opacity:1}
+.redes svg{width:22px;height:22px}
 
 @media(max-width:860px){
   html{scroll-padding-top:16px}
