@@ -1,6 +1,6 @@
 // Contatos da empresa. Se mudar aqui, mude também na lista de contatos do index.html.
 const CONTATO = {
-  whatsapp: '5584996519094',   // só números, com 55 e DDD
+  whatsapp: '5581996559094',   // só números, com 55 e DDD
   instagram: 'massassaojose',  // só o usuário, sem @
 };
 
@@ -35,12 +35,13 @@ addEventListener('scroll', () => {
   requestAnimationFrame(() => { marcado = false; const y = Math.max(0, scrollY); rolagens.forEach((f) => f(y)); });
 }, { passive: true });
 
-// Depois da abertura, o menu some ao descer e volta ao subir.
+// No computador, depois da abertura, o menu some ao descer e volta ao subir. No celular ele fica só no topo da página.
+const telaPequena = matchMedia('(max-width: 860px)');
 const topo = document.querySelector('.topo');
 let antes = scrollY;
 aoRolar((y) => {
   const anda = y - antes;
-  if (y < (topo.classList.contains('preso') ? 8 : innerHeight * 0.7)) topo.classList.remove('preso', 'anima', 'mostra');
+  if (telaPequena.matches || y < (topo.classList.contains('preso') ? 8 : innerHeight * 0.7)) topo.classList.remove('preso', 'anima', 'mostra');
   else if (!topo.classList.contains('preso')) {
     topo.classList.add('preso');
     topo.offsetHeight; // fixa a posição escondida antes de ligar a transição
