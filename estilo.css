@@ -1,0 +1,209 @@
+/* Cores do manual da marca. Títulos em Londrina Solid, ilustrações de ferramentas/xilo.py */
+@font-face{font-family:Londrina;src:url(fonts/londrina.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff2) format("woff2");font-weight:400 800;font-display:swap}
+
+:root{
+  color-scheme:light;
+  /* cores da marca, fixas */
+  --marinho:#151d36; --dourado:#c0924a; --papel:#f5eee3;
+  /* cores que mudam com o tema */
+  --fundo:var(--papel); --tinta:var(--marinho); --painel:var(--marinho); --destaque:#8a6124;
+  --ficha1:#fff; --ficha2:#eadfcb;
+  --raios:url(media/x-raios.svg); --serido:url(media/x-serido.svg); --caminho:url(media/x-estrada.svg);
+  --titulo:Londrina,Impact,sans-serif;
+  --lado:max(5vw,20px);
+  --respiro:clamp(72px,9vw,140px);
+}
+:root[data-tema=escuro]{
+  color-scheme:dark;
+  --fundo:var(--marinho); --tinta:var(--papel); --painel:#0d1429; --destaque:#dcb274;
+  --ficha1:var(--papel); --ficha2:#dccdb2;
+  --raios:url(media/x-raios-noite.svg); --serido:url(media/x-serido-noite.svg); --caminho:url(media/x-estrada-noite.svg);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;scrollbar-color:var(--dourado) var(--fundo);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:500 17px/1.65 Montserrat,"Segoe UI",sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+[hidden]{display:none!important}
+h1,h2,h3,.ano{font-family:var(--titulo);font-weight:900;line-height:.92;text-wrap:balance}
+h2{font-size:clamp(50px,7.4vw,116px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--dourado);outline-offset:3px}
+.pular{position:absolute;left:-999px;z-index:9;background:#fff;padding:12px 20px}
+.pular:focus{left:8px;top:8px}
+.botao{display:inline-block;background:var(--dourado);color:var(--marinho);font:900 24px/1 var(--titulo);text-decoration:none;padding:17px 26px 18px}
+.botao:hover{background:#d3a861}
+.fecho{color:var(--marinho)}
+.fecho .botao{background:var(--marinho);color:var(--papel)}
+.cordel{font:900 clamp(24px,2.1vw,32px)/1.22 var(--titulo)}
+
+/* Borda entalhada que invade a seção de cima */
+.feitio,.familia{position:relative}
+.feitio::before,.familia::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:26px;background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20800%2040%22%20width=%22800%22%20height=%2240%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0%2040L0%2022L20%2010.2L40%2025.9L60%2020.5L80%2032.8L100%2019.5L120%2031.6L140%2027.6L160%2025.5L180%2022.1L200%208.3L220%2024.6L240%2029L260%2023.6L280%2030.5L300%2032.5L320%2030.1L340%2025.6L360%207.6L380%2027L400%2024.1L420%207.6L440%2011.9L460%2030.5L480%2032.3L500%2010.8L520%2014.1L540%2033.5L560%2010.4L580%2031.1L600%209.4L620%2033.6L640%2014.3L660%2033.6L680%2011.5L700%2013.7L720%2018.6L740%2019.1L760%2025.1L780%2017.8L800%2022L800%2040Z%22/%3E%3C/svg%3E") 0 0/800px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20800%2040%22%20width=%22800%22%20height=%2240%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0%2040L0%2022L20%2010.2L40%2025.9L60%2020.5L80%2032.8L100%2019.5L120%2031.6L140%2027.6L160%2025.5L180%2022.1L200%208.3L220%2024.6L240%2029L260%2023.6L280%2030.5L300%2032.5L320%2030.1L340%2025.6L360%207.6L380%2027L400%2024.1L420%207.6L440%2011.9L460%2030.5L480%2032.3L500%2010.8L520%2014.1L540%2033.5L560%2010.4L580%2031.1L600%209.4L620%2033.6L640%2014.3L660%2033.6L680%2011.5L700%2013.7L720%2018.6L740%2019.1L760%2025.1L780%2017.8L800%2022L800%2040Z%22/%3E%3C/svg%3E") 0 0/800px 100% repeat-x;z-index:2}
+
+.topo{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:22px var(--lado)}
+.marca img{width:clamp(96px,10vw,150px)}
+.topo nav{background:var(--fundo);align-items:center;padding:0 10px 4px 18px;margin-right:-18px;clip-path:polygon(0 6%,40% 0,100% 5%,99% 96%,52% 100%,1% 95%);display:flex;gap:clamp(14px,2.6vw,38px);font:900 clamp(18px,1.6vw,23px)/1 var(--titulo)}
+.topo nav a{text-decoration:none;padding:14px 0}
+.topo nav a:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+
+/* depois da abertura o menu vira uma faixa: some ao descer, volta ao subir */
+.topo.preso{position:fixed;align-items:center;padding:6px var(--lado);background:var(--fundo);border-bottom:3px solid var(--dourado);transform:translateY(-102%);visibility:hidden}
+.topo.preso.anima{transition:transform .28s cubic-bezier(.2,.7,.3,1),visibility .28s}
+.topo.preso.mostra,.topo.preso:focus-within{transform:none;visibility:visible}
+.topo.preso .marca img{width:64px}
+.topo.preso nav{padding-bottom:0}
+
+/* cada parte sobe de leve na primeira vez que aparece */
+.chega{opacity:0;translate:0 26px}
+.chega.chegou{opacity:1;translate:none;transition:opacity .6s ease-out,translate .7s cubic-bezier(.2,.7,.3,1);transition-delay:calc(var(--n,0)*70ms)}
+
+/* Abertura */
+.abertura{position:relative;height:100svh;min-height:640px;max-height:1100px;overflow:hidden}
+.abertura-texto{position:relative;z-index:3;width:min(52vw,820px);padding:clamp(168px,20.5vh,224px) 0 0 var(--lado)}
+h1{font-size:clamp(52px,min(6.2vw,10.8vh),116px);line-height:.88}
+.abertura-texto p{margin-top:22px;max-width:34ch;font-weight:600}
+.sol{--t:min(60vw,94vh);position:absolute;width:var(--t);height:var(--t);right:calc(var(--t)*-.05);top:calc(50% - var(--t)*.54);}
+.sol .raios{width:100%;height:100%;background:var(--raios) 0 0/100% 100%;animation:gira 160s linear infinite}
+.sol .bolacha{position:absolute;inset:0;margin:auto;width:56%}
+@keyframes gira{to{transform:rotate(360deg)}}
+.serra{position:absolute;z-index:2;left:0;bottom:-1px;width:100%;height:39%;background:var(--serido) 60% 0/cover no-repeat}
+
+/* História */
+.historia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.capa{position:relative;background:var(--dourado);color:var(--marinho);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.ano{font-size:clamp(150px,23vw,370px);line-height:.8;text-align:center;padding-top:clamp(56px,6vw,96px);margin-bottom:-7vw;letter-spacing:-.01em}
+.capa img{width:100%}
+.historia-texto{align-self:center;padding:var(--respiro) var(--lado) var(--respiro) 6vw;max-width:760px}
+.historia-texto h2{font-size:clamp(50px,6vw,96px)}
+.historia-texto p{margin-top:24px}
+.historia-texto .cordel,.familia .cordel{margin-top:40px}
+
+/* Feitio: cenas desenhadas por ferramentas/cenas.py */
+.feitio{background:var(--painel);color:var(--papel)}
+.feitio-topo{display:flex;flex-wrap:wrap;gap:16px 24px;justify-content:space-between;align-items:end;padding:clamp(48px,5vw,80px) var(--lado) clamp(22px,2.4vw,36px)}
+.feitio-topo h2{font-size:clamp(44px,5.6vw,88px)}
+.passos{display:flex;gap:clamp(12px,1.4vw,22px);padding:0 var(--lado) clamp(36px,4vw,60px)}
+.passos li{flex:1.033 1 0}
+.passos svg{contain:paint}
+.passos li:nth-child(4){flex-grow:1.333}
+.cena{display:block;width:100%;height:auto;clip-path:polygon(0 1.5%,30% 0,66% 1.2%,100% 0,99.2% 46%,100% 99%,61% 100%,27% 98.8%,.6% 100%,.8% 52%)}
+.passos h3{font-size:clamp(30px,2.7vw,44px);margin-top:12px}
+.passos p{margin-top:4px;font-size:15px;line-height:1.4;font-weight:600}
+.cafe{position:relative;height:clamp(300px,34vw,64svh);overflow:hidden}
+.cafe video{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.cafe div{position:absolute;left:var(--lado);bottom:32px;width:min(430px,90vw);background:var(--papel);color:var(--marinho);padding:22px 28px 24px;clip-path:polygon(0 3%,38% 0,71% 2.5%,100% 0,99% 52%,100% 98%,58% 100%,24% 97.5%,1% 100%,.8% 46%)}
+.cafe h3{font-size:clamp(38px,4vw,62px)}
+.cafe p{margin-top:6px;font-weight:600;font-size:16px}
+/* o movimento das cenas está em cenas.js */
+
+/* Bolachas */
+.bolachas h2{padding:var(--respiro) var(--lado) clamp(32px,4vw,60px);font-size:clamp(64px,11vw,180px)}
+.bolachas ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bolachas li{padding:clamp(32px,4vw,64px) var(--lado) 0;overflow:hidden}
+.bolachas li{background:var(--ficha1);color:var(--marinho)}
+.bolachas li:nth-child(2){background:var(--dourado)}
+.bolachas li:nth-child(3){background:var(--ficha2)}
+.bolachas h3{font-size:clamp(42px,5vw,84px)}
+.bolachas li p{font-weight:600;margin-top:8px;font-size:clamp(17px,1.4vw,21px)}
+.bolachas li img{width:112%;max-width:none;margin:0 -6%;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.bolachas li:hover img{transform:translateY(-10px) rotate(-1.2deg)}
+.doces{padding:clamp(48px,6vw,88px) var(--lado) calc(var(--respiro) + 10px);font:900 clamp(28px,3.4vw,54px)/1.12 var(--titulo);max-width:1500px}
+.doces strong{font-weight:900;color:var(--destaque)}
+
+/* Família */
+.familia{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:6vw;align-items:center;background:var(--painel);color:var(--papel);padding:var(--respiro) var(--lado)}
+.familia p{margin-top:24px}
+.familia .cordel{color:#dcb274}
+/* cantos recortados como os do selo da marca */
+.moldura{--c:clamp(24px,3.6vw,56px);background:var(--dourado);padding:9px}
+.moldura,.moldura img{-webkit-mask:radial-gradient(circle at 0 0,#0000 var(--c),#000 calc(var(--c) + 1px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--c),#000 calc(var(--c) + 1px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--c),#000 calc(var(--c) + 1px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--c),#000 calc(var(--c) + 1px)) 100% 100%/51% 51% no-repeat;mask:radial-gradient(circle at 0 0,#0000 var(--c),#000 calc(var(--c) + 1px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--c),#000 calc(var(--c) + 1px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--c),#000 calc(var(--c) + 1px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--c),#000 calc(var(--c) + 1px)) 100% 100%/51% 51% no-repeat}
+.moldura img{width:100%}
+.familia figcaption{font:900 24px/1.2 var(--titulo);text-align:center;margin-top:16px}
+
+/* Revenda: o carro fica no lugar e a paisagem passa. --u é a unidade do desenho (7200 x 520) */
+.revenda{--u:calc(clamp(330px,56svh,560px)/520);--volta:80s;overflow:hidden;padding-top:var(--respiro)}
+.revenda-topo{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 6vw;align-items:end;padding:0 var(--lado) clamp(28px,4vw,56px)}
+.revenda h2{font-size:clamp(46px,min(6vw,10vh),96px)}
+.revenda-topo p+p{margin-top:18px}
+.lide{font:900 clamp(25px,2.3vw,36px)/1.12 var(--titulo)}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.pista{position:relative;height:calc(var(--u)*520)}
+.paisagem{position:absolute;inset:0 auto 0 0;width:calc(var(--u)*14400);background:var(--caminho) 0 0/calc(var(--u)*7200) 100% repeat-x;animation:passa var(--volta) linear infinite}
+@keyframes passa{to{transform:translate3d(calc(var(--u)*-7200),0,0)}}
+.paisagem span{position:absolute;left:calc(var(--u)*(400 + 800*var(--i)));bottom:calc(var(--u)*368);transform:translateX(-50%);white-space:nowrap;font:900 clamp(30px,calc(var(--u)*56),60px)/1 var(--titulo)}
+.paisagem small{font-size:.5em;vertical-align:super;color:var(--destaque)}
+.carro{position:absolute;left:max(5vw,calc(34vw - var(--u)*210));bottom:calc(var(--u)*34);width:calc(var(--u)*420);aspect-ratio:840/430}
+.lataria{width:100%;animation:balanca .9s ease-in-out infinite alternate}
+@keyframes balanca{to{transform:translateY(-1.1%) rotate(-.35deg)}}
+/* roda de 70u no desenho: 220u por volta, 7200u de estrada em --volta */
+.pneu{position:absolute;width:16.667%;left:13.93%;top:66.5%;animation:gira calc(var(--volta)*.0306) linear infinite}
+.pneu.frente{left:76.67%}
+.farol{display:none;position:absolute;left:95%;top:46%;width:95%;height:62%;background:linear-gradient(90deg,#ffd98acc,#ffd98a00);clip-path:polygon(0 12%,100% 0,100% 100%,0 26%)}
+[data-tema=escuro] .farol{display:block}
+.parado .paisagem,.parado .lataria,.parado .pneu{animation-play-state:paused}
+
+/* Botão do tema */
+#tema{flex:none;width:44px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+#tema svg{display:block;fill:var(--dourado);transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+#tema:hover svg{transform:rotate(36deg)}
+#tema .ic-lua,[data-tema=escuro] #tema .ic-sol{display:none}
+[data-tema=escuro] #tema .ic-lua{display:block;fill:#e9c27f}
+
+/* Contato */
+.contatos{margin-top:26px;border-top:3px solid var(--marinho)}
+.contatos li{border-bottom:3px solid var(--marinho)}
+.contatos a{display:flex;align-items:center;gap:18px;padding:14px 0;text-decoration:none;font:900 clamp(28px,2.6vw,40px)/1 var(--titulo)}
+.contatos svg{flex:none;width:44px;height:44px}
+.contatos small{display:block;margin-top:5px;font:600 16px/1.3 Montserrat,sans-serif}
+.contatos a[href]:hover span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* Fecho e rodapé */
+.fecho{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);background:var(--dourado)}
+.fecho>img{width:100%;height:100%;max-height:760px;object-fit:cover}
+.fecho div{align-self:center;padding:56px var(--lado) 56px 5vw}
+.fecho h2{font-size:clamp(56px,6.6vw,108px)}
+.fecho p{margin-top:20px;font-weight:600;font-size:20px}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px;background:var(--painel);color:var(--papel);padding:44px var(--lado)}
+footer img{width:140px}
+.redes{margin-left:auto}
+
+.redes a{display:inline-block;padding:10px 0;font:900 28px/1 var(--titulo);color:#dcb274;text-decoration:none}
+.redes a:hover{color:var(--papel)}
+
+@media(max-width:860px){
+  body{font-size:16px}
+  .historia,.familia,.fecho{grid-template-columns:minmax(0,1fr)}
+  .abertura{max-height:none;min-height:680px}
+  .abertura-texto{width:auto;padding:clamp(108px,15svh,132px) var(--lado) 0}
+  h1{font-size:clamp(44px,min(16vw,8.4svh),104px)}
+  .abertura-texto p:not(.acoes){width:fit-content;background:var(--fundo);box-shadow:0 0 0 10px var(--fundo)}
+  .sol{--t:min(88vw,42vh);right:-10vw;top:auto;bottom:6%}
+  .serra{height:26%;background-position:52% 0}
+  .ano{font-size:44vw;margin-bottom:-12vw}
+  .historia-texto{padding-left:var(--lado)}
+  /* no celular as cenas ficam numa fileira de arrastar com o dedo */
+  .passos{overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--lado);scrollbar-width:none}
+  .passos li{flex:none;width:58vw;max-width:300px;scroll-snap-align:start}
+  .passos li:nth-child(4){width:74.8vw;max-width:387px}
+  .cafe{height:62vw}
+  .cafe div{bottom:16px;width:auto;right:22vw;padding:14px 20px 16px}
+  .cafe h3{font-size:32px}.cafe p{font-size:14px;line-height:1.35}
+  .revenda{--u:calc(clamp(300px,46svh,420px)/520);--volta:90s}
+  .revenda-topo{grid-template-columns:minmax(0,1fr)}
+  .carro{left:6vw}
+}
+@media(max-width:700px){
+  .bolachas ul{grid-template-columns:minmax(0,1fr)}
+  .topo{padding-top:16px}.marca img{width:84px}.topo nav{gap:13px;font-size:17px;padding:0 4px 2px 10px;margin-right:-10px}.topo nav a[href="#processo"],.topo nav a[href="#historia"]{display:none}
+  .redes{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .topo.preso.anima{transition:none}
+  .sol .raios,.paisagem,.lataria,.pneu{animation:none}
+  #tema svg{transition:none}
+  .bolachas li img{transition:none}
+}
